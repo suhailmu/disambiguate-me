@@ -1,0 +1,19 @@
+Disambiguate Me
+Copyright 2026 Suhail Mughal
+
+Licensed under the Apache License, Version 2.0. See LICENSE.
+The licenses of the parts that come from other projects are in THIRD_PARTY.md.
+
+What the models were made from
+
+* PubMed, for the counts of names, places and topics and for most of the training lists.
+  Courtesy of the U.S. National Library of Medicine. The National Library of Medicine has not endorsed this product, and the
+  product does not reflect the most current or accurate data available from it.
+* ORCID. Public identifiers of researchers, used to know which papers are by the same author.
+* The National Plan and Provider Enumeration System and Open Payments, public records of the U.S. Centers for Medicare
+  & Medicaid Services, for the lists of clinicians. These agencies have not endorsed this product.
+* The package "nicknames" (https://github.com/carltonnorthern/nicknames, Apache License 2.0), for a part of the short names.
+
+The model files hold no records of people. They hold how rare names are: 40 bits of a hash for each name, and for each pair
+of a first name and a surname, that PubMed has at least 20 times. The names themselves are not in the files, but
+somebody who already has a name can test whether it is among them.

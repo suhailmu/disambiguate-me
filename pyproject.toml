@@ -1,0 +1,47 @@
+[project]
+name = "disambiguate-me"
+version = "1.0.0"
+description = "A machine learning model to find the right person among similar names. Runs on your own computer."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY.md"]
+authors = [{ name = "Suhail Mughal" }]
+keywords = ["name matching", "record linkage", "entity resolution", "author name disambiguation", "Jaro-Winkler"]
+classifiers = [
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: C++",
+    "Programming Language :: Python :: 3",
+]
+dependencies = ["pydantic>=2.9"]
+
+[project.optional-dependencies]
+latin = ["anyascii>=0.3.3"]
+
+[project.urls]
+Homepage = "https://github.com/suhailmu/disambiguate-me"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8", "anyascii>=0.3.3"]
+
+[build-system]
+requires = ["scikit-build-core>=1.2,<2", "nanobind>=3.1,<4"]
+build-backend = "scikit_build_core.build"
+
+[tool.scikit-build]
+minimum-version = "1.2"
+cmake.source-dir = "cpp"
+cmake.define.CMAKE_OSX_DEPLOYMENT_TARGET = "11.0"
+wheel.packages = ["src/disambiguate_me"]
+wheel.py-api = "cp312"
+
+[tool.cibuildwheel]
+build = "cp312-*"
+skip = "*-musllinux_* *-win32 *_i686"
+test-requires = ["pytest", "anyascii"]
+test-command = "pytest -q {project}/tests"
+
+[tool.ruff]
+line-length = 100
