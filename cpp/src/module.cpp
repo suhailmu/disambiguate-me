@@ -194,8 +194,8 @@ NB_MODULE(disambiguate_cpp, m) {
             Decision d = decide(log_odds_of(c.model, target, options), model.option_prior_odds, model.temperature, model.crowding);
             return std::pair(d.leading, d.confidence);
         }, nb::arg("target"), nb::arg("options"),
-             "Weighs the options against each other and against \"none of these\". Returns the positions of the leading\n"
-             "options (none: \"none of these\", two or more: a tie) and the confidence.")
+             "Weighs the options against each other and against somebody who is not listed. Returns the positions of the leading\n"
+             "options (none: somebody who is not listed, two or more: a tie) and the confidence.")
         .def("matrix", [](const Core& c, const People& targets, const People& options) {
             auto [bytes, to] = room_for<float>(targets.all.size(), options.all.size());
             {

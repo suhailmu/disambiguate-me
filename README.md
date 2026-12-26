@@ -33,7 +33,7 @@ print(answer.prediction, f"{answer.probability:.1%}", f"{answer.confidence:.1%}"
 - **Probability** compares only the people in the list. It adds up to 100%.
 - **Confidence** also counts the chance that the right person is not in the list. Look at this one before you trust an answer.
 
-The model always names the closest person. If nobody fits, the confidence is low. It does not say which confidence is high enough,
+The model always names the closest person. If the right person is not in the list, the confidence is low. It does not say which confidence is high enough,
 because that depends on the cost of an error. `answer.probabilities` and `answer.confidences` have both scores for every option.
 
 ## What to put in
@@ -62,10 +62,26 @@ How often the right person is first, in lists with the right person and at least
 | Voters, ten years apart | 7,903 | **97.3%** | 91.8% | not tested |
 | Voters with common names | 4,018 | **94.4%** | 84.5% | not tested |
 | Invented consumers | 4,387 | **97.5%** | 82.5% | not tested |
+| Invented people in medicine | 4,054 | **98.3%** | 82.2% | not tested |
 | Authors of medical papers | 20,553 | **88.4%** | 62.1% | 83.9% |
 | US clinicians | 800 | **98.4%** | 78.1% | 95.1% |
 
 It was not tested on patient records. Test it on your own data before you rely on it.
+
+## Two lists to test with
+
+[lists/consumer](lists/consumer) has 10,052 invented lists and [lists/medical](lists/medical) has 9,948, with the answers and a small scorer. You can test
+any program with them. Each folder has a page that says how the lists were made and what their limits are.
+
+## Asking Jev instead
+
+[Jev](https://typesafe.ai) by TypeSafe is a decision model. In our tests neither model clearly put the right person first more often. If your data may leave your computer, [jev/ask_jev.py](jev/ask_jev.py)
+sends one list to Jev through OpenRouter and prints the same two scores. The tested question is in [jev/question.json](jev/question.json). The people in the example are invented.
+
+```
+export OPENROUTER_API_KEY=...
+python jev/ask_jev.py
+```
 
 ## How it works
 

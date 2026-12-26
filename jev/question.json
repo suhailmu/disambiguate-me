@@ -1,0 +1,5 @@
+{
+  "instructions": "Which one of `options` is the same person as `target`? An initial can stand for a full name, a nickname for the formal name, and the family name can come first. A field that is missing is unknown: it does not count against anybody. The right person may not be in the list.",
+  "option": "`options.{key}` is the same person as `target`.",
+  "somebody_else": "The same person as `target` is not in `options`."
+}

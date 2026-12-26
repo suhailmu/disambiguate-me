@@ -14,7 +14,7 @@ and at least two options count, and options with equal scores share the point. T
 
 - **Voters:** public records of North Carolina. The target is a person's record of 1 January 2016, and the right answer is the record of 1 January 2026.
   The others have the same surname and first letter, or live at the old address.
-- **Authors and clinicians:** from the same sources as the training lists, but nobody whom they look for was looked for in training.
+- **Authors and clinicians:** from the same sources as the training lists, but without the people that the training lists look for.
 - **Is the confidence honest?** For the voters it was 78.2% on average, and the named person was right in 78.3% of all lists, including those without the right person.
 
 ## Invented people
@@ -35,15 +35,30 @@ All papers of one author must be put together ([paper](https://arxiv.org/abs/210
 
 ## Jev, a decision model
 
-Jev 1.16 (TypeSafe, 16 December 2026) saw the same lists with the same details. Neither model was clearly more accurate.
+Jev 1.16 (TypeSafe, 16 December 2026) saw the same lists with the same details. Neither model clearly put the right person first more often.
 
 | | Lists | Disambiguate Me | Jev 1.16 |
 |---|---|---|---|
 | Invented consumers | 1,300 | 97.8% | 98.2% |
+| Invented people in medicine | 1,300 | 98.4% | 98.4% |
 | Authors of medical papers | 800 | 89.9% | 90.7% |
 | US clinicians | 800 | 98.4% | 97.9% |
 
 Four of the 800 author lists look for a person from the training lists. Without them: 90.1% and 90.8%.
+
+**The scores.** For the invented people there were also 300 lists of each kind without the right person. The Brier mark rewards the right answer and an honest confidence together (1 is perfect).
+
+| | Lists | Disambiguate Me | Jev 1.16 | |
+|---|---|---|---|---|
+| Brier mark, consumers | 1,600 | 0.927 | 0.940 | Jev is better |
+| Brier mark, medicine | 1,600 | 0.943 | 0.950 | too close to call |
+| Confidence in a wrong person when the right one is missing, consumers | 300 | 17.5% | 29.6% | lower is better |
+| The same, medicine | 300 | 15.0% | 24.0% | lower is better |
+
+Jev is surer in general: also where it is right.
+
+**The question** is in [jev/question.json](jev/question.json). The first table was made with other words for its last answer, the second table with the words in the file. On 3,200 lists that
+made no clear difference (98.2% and 98.1% for consumers, 98.4% and 98.3% for medicine). We also let DSPy write five longer questions. On other invented lists none was better than this one, and two were clearly worse.
 
 ## Speed and size
 
