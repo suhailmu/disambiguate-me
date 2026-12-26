@@ -8,6 +8,7 @@
 #include <nanobind/stl/vector.h>
 
 #include <memory>
+#include <tuple>
 
 #include "decision.hpp"
 #include "model.hpp"
