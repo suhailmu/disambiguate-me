@@ -61,7 +61,7 @@ How often the right person is first, in lists with the right person and at least
 |---|---|---|---|---|
 | Voters, ten years apart | 7,903 | **97.3%** | 91.8% | not tested |
 | Voters with common names | 4,018 | **94.4%** | 84.5% | not tested |
-| Invented consumers | 4,393 | **97.5%** | 82.5% | not tested |
+| Invented consumers | 4,387 | **97.5%** | 82.5% | not tested |
 | Authors of medical papers | 20,553 | **88.4%** | 62.1% | 83.9% |
 | US clinicians | 800 | **98.4%** | 78.1% | 95.1% |
 

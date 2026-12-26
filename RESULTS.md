@@ -17,10 +17,16 @@ and at least two options count, and options with equal scores share the point. T
 - **Authors and clinicians:** from the same sources as the training lists, but nobody whom they look for was looked for in training.
 - **Is the confidence honest?** For the voters it was 78.2% on average, and the named person was right in 78.3% of all lists, including those without the right person.
 
-## Invented consumers
+## Invented people
 
-4,393 lists: Disambiguate Me 97.5%, Jaro-Winkler on the name 82.5%. A language model invented the people, and a program wrote their names in 15 ways. The lists were repaired
-twice after scores had been seen, and their nicknames come from a public list that the model also has. Without that list it had 97.1%.
+| | Consumers (4,387 lists) | Medicine (4,054 lists) |
+|---|---|---|
+| **Disambiguate Me** | **97.5%** [97.0, 97.9] | **98.3%** [97.9, 98.7] |
+| Second model, with the text reader | 97.6% [97.1, 98.0] | 98.3% [97.9, 98.7] |
+| Jaro-Winkler on the name | 82.5% [81.3, 83.6] | 82.2% [81.1, 83.4] |
+
+A language model invented the people, and a program wrote their names in 15 to 17 ways. The lists were repaired
+after scores had been seen, and their nicknames come from a public list that the model also has. Without that list it had 97.1% and 97.9%.
 
 ## S2AND, a public test for author names
 
