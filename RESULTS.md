@@ -15,6 +15,9 @@ and at least two options count, and options with equal scores share the point. T
 - **Voters:** public records of North Carolina. The target is a person's record of 1 January 2016, and the right answer is the record of 1 January 2026.
   The others have the same surname and first letter, or live at the old address.
 - **Authors and clinicians:** from the same sources as the training lists, but without the people that the training lists look for.
+- **A last check, 28 December 2026.** The model was trained again without a group of authors whose lists had never been scored, and then tested on them once, with the rules written down
+  before. Right person first in 19,830 lists: 88.5% [87.3, 89.7], against 83.8% [82.9, 84.8] for Jaro-Winkler on every field, trained on the same lists. Over all 60,000 lists, also those
+  without the right person, the confidence was 65.5% on average and the named person was right in 66.2%.
 - **Is the confidence honest?** For the voters it was 78.2% on average, and the named person was right in 78.3% of all lists, including those without the right person.
 
 ## Invented people
