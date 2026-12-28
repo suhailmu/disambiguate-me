@@ -55,7 +55,7 @@ Only the name is required. Every detail helps.
 
 ## How good it is
 
-How often the right person is first, in lists with the right person and at least one other. All tests and their limits are in [RESULTS.md](RESULTS.md).
+How often the right person is first, in lists with the right person and at least one other. All tests and their limits are in [RESULTS.md](https://github.com/suhailmu/disambiguate-me/blob/main/RESULTS.md).
 
 | Test | Lists | Disambiguate Me | Jaro-Winkler on the name | Jaro-Winkler on all fields, trained |
 |---|---|---|---|---|
@@ -70,13 +70,13 @@ It was not tested on patient records. Test it on your own data before you rely o
 
 ## Two lists to test with
 
-[lists/consumer](lists/consumer) has 10,052 invented lists and [lists/medical](lists/medical) has 9,948, with the answers and a small scorer. You can test
+[lists/consumer](https://github.com/suhailmu/disambiguate-me/tree/main/lists/consumer) has 10,052 invented lists and [lists/medical](https://github.com/suhailmu/disambiguate-me/tree/main/lists/medical) has 9,948, with the answers and a small scorer. You can test
 any program with them. Each folder has a page that says how the lists were made and what their limits are.
 
 ## Asking Jev instead
 
-[Jev](https://typesafe.ai) by TypeSafe is a decision model. In our tests neither model clearly put the right person first more often. If your data may leave your computer, [jev/ask_jev.py](jev/ask_jev.py)
-sends one list to Jev through OpenRouter and prints the same two scores. The tested question is in [jev/question.json](jev/question.json). The people in the example are invented.
+[Jev](https://typesafe.ai) by TypeSafe is a decision model. In our tests neither model clearly put the right person first more often. If your data may leave your computer, [jev/ask_jev.py](https://github.com/suhailmu/disambiguate-me/blob/main/jev/ask_jev.py)
+sends one list to Jev through OpenRouter and prints the same two scores. The tested question is in [jev/question.json](https://github.com/suhailmu/disambiguate-me/blob/main/jev/question.json). The people in the example are invented.
 
 ```
 export OPENROUTER_API_KEY=...
@@ -92,4 +92,4 @@ of US clinicians. The core is in C++. It needs no graphics card and no network.
 
 ## License
 
-Apache License 2.0. The sources of the data are in [NOTICE](NOTICE), and the licenses of other projects' parts in [THIRD_PARTY.md](THIRD_PARTY.md).
+Apache License 2.0. The sources of the data are in [NOTICE](https://github.com/suhailmu/disambiguate-me/blob/main/NOTICE), and the licenses of other projects' parts in [THIRD_PARTY.md](https://github.com/suhailmu/disambiguate-me/blob/main/THIRD_PARTY.md).
