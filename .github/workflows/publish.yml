@@ -9,12 +9,17 @@ on:
         description: Upload to PyPI (otherwise only build and test)
         type: boolean
         default: false
+      from_run:
+        description: Number of an earlier run whose tested packages are uploaded (empty means build now)
+        type: string
+        default: ""
 
 permissions:
   contents: read
 
 jobs:
   build:
+    if: inputs.from_run == ''
     name: build on ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
@@ -31,15 +36,21 @@ jobs:
           path: wheelhouse/*.whl
 
   upload:
-    if: inputs.upload
+    if: ${{ !cancelled() && inputs.upload && (needs.build.result == 'success' || inputs.from_run != '') }}
     needs: build
     runs-on: ubuntu-latest
     environment: pypi
     permissions:
       id-token: write
+      actions: read
     steps:
       - uses: actions/download-artifact@v8
         with:
           path: dist
+          pattern: wheel-*
           merge-multiple: true
+          run-id: ${{ inputs.from_run || github.run_id }}
+          github-token: ${{ github.token }}
       - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          skip-existing: true
