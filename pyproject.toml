@@ -43,5 +43,8 @@ skip = "*-musllinux_* *-win32 *_i686"
 test-requires = ["pytest", "anyascii"]
 test-command = "pytest -q {project}/tests"
 
+[tool.cibuildwheel.macos]
+environment = { MACOSX_DEPLOYMENT_TARGET = "11.0" }
+
 [tool.ruff]
 line-length = 100
