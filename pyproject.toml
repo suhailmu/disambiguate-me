@@ -44,6 +44,7 @@ test-requires = ["pytest", "anyascii"]
 test-command = "pytest -q {project}/tests"
 
 [tool.cibuildwheel.macos]
+archs = ["x86_64", "arm64"]
 environment = { MACOSX_DEPLOYMENT_TARGET = "11.0" }
 
 [tool.ruff]
